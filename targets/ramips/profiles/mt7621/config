@@ -386,6 +386,7 @@ CONFIG_TARGET_DEVICE_PACKAGES_ramips_mt7621_DEVICE_buffalo_wsr-600dhp="gargoyle-
 # CONFIG_TARGET_DEVICE_ramips_mt7621_DEVICE_cudy_wr1300-v1 is not set
 # CONFIG_TARGET_DEVICE_ramips_mt7621_DEVICE_cudy_wr1300-v2 is not set
 CONFIG_TARGET_DEVICE_ramips_mt7621_DEVICE_cudy_wr1300-v3=y
+CONFIG_TARGET_DEVICE_PACKAGES_ramips_mt7621_DEVICE_cudy_wr1300-v3="gargoyle-vpn"
 # CONFIG_TARGET_DEVICE_ramips_mt7621_DEVICE_cudy_wr2100 is not set
 # CONFIG_TARGET_DEVICE_ramips_mt7621_DEVICE_cudy_x6-v1 is not set
 # CONFIG_TARGET_DEVICE_ramips_mt7621_DEVICE_cudy_x6-v2 is not set
