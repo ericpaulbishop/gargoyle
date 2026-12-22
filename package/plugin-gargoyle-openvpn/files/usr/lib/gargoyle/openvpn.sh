@@ -603,11 +603,7 @@ get_server_cert_expiry()
 		return
 	fi
 
-	if [ "$SSLVARIANT" = "mbedtls" ] ; then
-		mbedtls x509 -in "$certfile" -text -noout 2>/dev/null | awk -F': ' '/expires on/ { gsub(/ /, "T", $2) ; print $2"Z" }'
-	else
-		openssl_date_to_iso $(openssl x509 -in "$certfile" -noout -enddate 2>/dev/null | sed 's/^notAfter=//')
-	fi
+	openssl_date_to_iso $($SSLVARIANT x509 -in "$certfile" -noout -enddate 2>/dev/null | sed 's/^notAfter=//')
 }
 
 get_crl_expiry()
@@ -617,11 +613,7 @@ get_crl_expiry()
 		return
 	fi
 
-	if [ "$SSLVARIANT" = "mbedtls" ] ; then
-		mbedtls crl -in "$crlfile" -nextupdate -noout 2>/dev/null | sed 's/^nextUpdate=//; s/ UTC$//' | awk '{ gsub(/ /, "T") ; print $0"Z" }'
-	else
-		openssl_date_to_iso $(openssl crl -in "$crlfile" -noout -nextupdate 2>/dev/null | sed 's/^nextUpdate=//')
-	fi
+	openssl_date_to_iso $($SSLVARIANT crl -in "$crlfile" -noout -nextupdate 2>/dev/null | sed 's/^nextUpdate=//')
 }
 
 generate_crl()
