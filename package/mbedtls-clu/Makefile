@@ -1,33 +1,23 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=mbedtls-clu
-PKG_SOURCE_DATE:=2025-06-20
-PKG_SOURCE_VERSION:=0dd1cf85167ed0c9e83b196882c5dff4e66fe1c4
-PKG_VERSION:=1.1.0-dev
+PKG_SOURCE_DATE:=2026-12-22
+PKG_SOURCE_VERSION:=bd24b0095ca425ee806da92923c8a278b09a7385
+PKG_VERSION:=2.0.1
 PKG_RELEASE:=1
 
 MAKE_PATH:=src
 
 PKG_SOURCE_PROTO:=git
 PKG_SOURCE_URL=https://github.com/lantis1008/mbedtls-clu.git
-PKG_MIRROR_HASH:=79eef689b7fd1323c69a5c6a3f03e4829181f014c77cdacb5b5a904b42ee34c7
-
-# Set to 1 to dynamically link libericstools, or 0 to static compile
-DLINK_LIBERICSTOOLS:=1
+PKG_MIRROR_HASH:=aa44ff0054d5917ca33d038066552602049ea10a0af08aa13fc250801163c5bf
 
 include $(INCLUDE_DIR)/package.mk
-
-ifeq (1,$(DLINK_LIBERICSTOOLS))
-	LIBDEPENDS=+libericstools
-else
-	MAKE_FLAGS += \
-		STATIC_LIBS="1"
-endif
 
 define Package/mbedtls-clu
 	SECTION:=utils
 	CATEGORY:=Utilities
-	DEPENDS:=+libmbedtls $(LIBDEPENDS)
+	DEPENDS:=+libmbedtls
 	TITLE:=MbedTLS CLU
 	MAINTAINER:=Michael Gray <support@lantisproject.com>
 endef

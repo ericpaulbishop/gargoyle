@@ -16,7 +16,7 @@ insert_lines_at()
 	remainder=$(($file_length - $insert_after))
 		
 	head -n $insert_after $file >.tmp.tmp
-	printf "$lines\n" >>.tmp.tmp
+	printf '%s\n' "$lines" >>.tmp.tmp
 	if [ $remainder -gt 0 ] ; then
 		tail -n $remainder $file >>.tmp.tmp
 	fi
@@ -123,7 +123,7 @@ if [ "$patch_kernel" = 1 ] ; then
 	board_var=$(cat target/linux/$target_name/Makefile | grep "BOARD.*:=")
 	kernel_var=$(cat target/linux/$target_name/Makefile | grep "KERNEL.*:=")
 	linux_ver_var=$(cat target/linux/$target_name/Makefile | grep "LINUX_VERSION.*:=") 
-	defines=$(printf "$board_var\n$kernel_var\n$linux_ver_var\n")
+	defines=$(printf '%s\n%s\n%s\n' "$board_var" "$kernel_var" "$linux_ver_var")
 
 	cat << 'EOF' >nf-patch-build/linux-download-make
 CP:=cp -fpR
@@ -140,7 +140,7 @@ DOWNLOAD_CHECK_CERTIFICATE:=$(CONFIG_DOWNLOAD_CHECK_CERTIFICATE)
 export DOWNLOAD_CHECK_CERTIFICATE
 EOF
 
-	printf "$defines\n" >> nf-patch-build/linux-download-make
+	printf '%s\n' "$defines" >> nf-patch-build/linux-download-make
 
 	cat << 'EOF' >>nf-patch-build/linux-download-make
 GENERIC_PLATFORM_DIR := $(TOPDIR)/target/linux/generic
@@ -560,17 +560,17 @@ for new_d in $new_nftables_module_dirs ; do
 		#modify libnftnl src/Makefile.in
 		insert_line_num=$(cat libnftnl.new/src/Makefile.in | egrep -n "am_libnftnl_la_OBJECTS = " | sed 's/:.*$//g' )
 		insert_line_num=$(($insert_line_num+3))
-		config_lines=$(printf "%s"  '	expr/'$lower_name'.lo \\')
+		config_lines=$(printf "%s"  '	expr/'$lower_name'.lo \')
 		insert_lines_at "$insert_line_num" "$config_lines" "libnftnl.new/src/Makefile.in" "1"
 		
 		insert_line_num=$(cat libnftnl.new/src/Makefile.in | egrep -n "am__depfiles_remade = " | sed 's/:.*$//g' )
 		insert_line_num=$(($insert_line_num+7))
-		config_lines=$(printf "%s"  '	expr/$(DEPDIR)/'$lower_name'.Plo \\')
+		config_lines=$(printf "%s"  '	expr/$(DEPDIR)/'$lower_name'.Plo \')
 		insert_lines_at "$insert_line_num" "$config_lines" "libnftnl.new/src/Makefile.in" "1"
 		
 		insert_line_num=$(cat libnftnl.new/src/Makefile.in | egrep -n "libnftnl_la_SOURCES = " | sed 's/:.*$//g' )
 		insert_line_num=$(($insert_line_num+1))
-		config_lines=$(printf "%s"  '	      expr/'$lower_name'.c \\')
+		config_lines=$(printf "%s"  '	      expr/'$lower_name'.c \')
 		insert_lines_at "$insert_line_num" "$config_lines" "libnftnl.new/src/Makefile.in" "1"
 		
 		insert_line_num=$(cat libnftnl.new/src/Makefile.in | egrep -n "expr/xfrm\\.lo: expr/\\$\\(am__dirstamp\\) expr/\\$\\(DEPDIR\\)/\\$\\(am__dirstamp\\)" | sed 's/:.*$//g' )

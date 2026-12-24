@@ -175,23 +175,21 @@ function saveChanges()
 			is_default_crt = uhttpd_crt_md5.localeCompare("932613eda838a7d1df15f659abadb094") == 0;
 			if(is_default_key || is_default_crt || uhttpd_crt_md5 == '')
 			{ // generate and install a new private-key and self-signed certificate
-				// openssl and mbedtls are similar but not exactly the same in terms of command line options
-				// mbedtls x509 is not able to sign a cert, but req can generate a cert directly without needing to do a csr in the middle
+				var ssl  = opensslInstalled ? "openssl" : "mbedtls";
+				var subj = "'/O=gargoyle-router.com/CN=Gargoyle Router Management Utility'";
+				httpsCommands.push(ssl + " genpkey -algorithm rsa -out /etc/uhttpd.key -pkeyopt rsa_keygen_bits:2048");
 				if(opensslInstalled)
-				{
-					httpsCommands.push("openssl genpkey -algorithm rsa -out /etc/uhttpd.key -pkeyopt rsa_keygen_bits:2048");
-					httpsCommands.push("openssl req -new -key /etc/uhttpd.key -out /etc/uhttpd.csr -subj '/O=gargoyle-router.com/CN=Gargoyle Router Management Utility' -sha256");
+				{	// OpenSSL 3.0 has no req -x509v1, mbedtls no x509 -signkey
+					httpsCommands.push("openssl req -new -key /etc/uhttpd.key -out /etc/uhttpd.csr -subj " + subj + " -sha256");
 					httpsCommands.push("openssl x509 -req -days 3650 -in /etc/uhttpd.csr -signkey /etc/uhttpd.key -out /etc/uhttpd.crt");
+					httpsCommands.push("rm -f /etc/uhttpd.csr");
 				}
-				else if(mbedtlsInstalled)
+				else
 				{
-					httpsCommands.push("mbedtls genpkey -algorithm rsa -out /etc/uhttpd.key -pkeyopt rsa_keygen_bits:2048");
-					httpsCommands.push("mbedtls req -new -x509v1 -key /etc/uhttpd.key -out /etc/uhttpd.crt -subj 'O=gargoyle-router.com,CN=Gargoyle Router Management Utility' -days 3065 -sha256");
+					httpsCommands.push("mbedtls req -new -x509v1 -key /etc/uhttpd.key -out /etc/uhttpd.crt -subj " + subj + " -days 3650 -sha256");
 				}
-				
-				httpsCommands.push("chmod 640 uhttpd.key");
-				httpsCommands.push("rm /etc/uhttpd.csr");
-				httpsCommands.push("chmod 640 uhttpd.crt");
+				httpsCommands.push("chmod 600 /etc/uhttpd.key");
+				httpsCommands.push("chmod 644 /etc/uhttpd.crt");
 				
 				restartUhttpd = true;
 			}
