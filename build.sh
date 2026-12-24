@@ -26,15 +26,15 @@ set_version_variables()
 {
 
 	#openwrt branch
-	branch_name="24.10"
-	branch_id="openwrt-24.10"
-	packages_branch="openwrt-24.10"
+	branch_name="25.12"
+	branch_id="openwrt-25.12"
+	packages_branch="openwrt-25.12"
 
 
 	# set precise commit in repo to use 
 	# you can set this to an alternate commit 
 	# or empty to checkout latest
-	openwrt_commit="34fa4b1af5a30d3a789f07078b91e23e78dad622"
+	openwrt_commit="446ac3d79a80a3c0097c1e357f45537c3b095c2d"
 	openwrt_abbrev_commit=$( echo "$openwrt_commit" | cut -b 1-7 )
 	
 
